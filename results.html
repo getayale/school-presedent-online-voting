@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Results</title>
+
+<style>
+    body {
+        font-family: Arial;
+        background: #f4f6f9;
+        text-align: center;
+    }
+
+    .box {
+        background: #fff;
+        padding: 20px;
+        margin: 20px auto;
+        width: 300px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Election Results</h2>
+
+<div id="results"></div>
+
+<script>
+    function loadResults() {
+        let candidates = JSON.parse(localStorage.getItem("candidates")) || [];
+        let container = document.getElementById("results");
+
+        container.innerHTML = "";
+
+        candidates.forEach(c => {
+            container.innerHTML += `
+                <div class="box">
+                    <h3>${c.name}</h3>
+                    <p>Votes: <b>${c.votes}</b></p>
+                </div>
+            `;
+        });
+    }
+
+    loadResults();
+</script>
+
+</body>
+</html>
